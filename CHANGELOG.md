@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/claha/pyavanza/compare/v0.8.0...v0.9.0) (2026-12-10)
+
+
+### Features
+
+* expose separate instrument endpoint methods ([39cd380](https://github.com/claha/pyavanza/commit/39cd3807780e2ef1b1d30f2095064c8e2eae3e2e))
+
 ## [0.8.0](https://github.com/claha/pyavanza/compare/v0.7.1...v0.8.0) (2026-12-10)
 
 
