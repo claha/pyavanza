@@ -28,8 +28,10 @@ class InstrumentType(str, Enum):
     Stock = "STOCK"
 
 
-def request_url(url: str, data: dict[str, Any] = {}) -> dict[str, Any]:
+def request_url(url: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
     """Make a GET or POST request based on the presence of data."""
+    if data is None:
+        data = {}
     try:
         if data:
             # If data is provided, make a POST request
@@ -51,9 +53,13 @@ def request_url(url: str, data: dict[str, Any] = {}) -> dict[str, Any]:
 
 
 async def request_url_async(
-    session: aiohttp.ClientSession, url: str, data: dict[str, Any] = {}
+    session: aiohttp.ClientSession,
+    url: str,
+    data: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Make an asynchronous GET or POST request based on the presence of data."""
+    if data is None:
+        data = {}
     try:
         if data:
             # If data is provided, make an asynchronous POST request
