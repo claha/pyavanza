@@ -3,7 +3,6 @@
 from setuptools import find_packages, setup
 
 NAME = "pyavanza"
-VERSION = "0.7.1"
 LICENSE = "MIT License"
 AUTHOR = "Claes Hallstrom"
 URL = "https://github.com/claha/pyavanza"
@@ -25,7 +24,7 @@ CLASSIFIERS = [
 
 setup(
     name=NAME,
-    version=VERSION,
+    version="0.7.1",
     author=AUTHOR,
     author_email=EMAIL,
     description=DESCRIPTION,

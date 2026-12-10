@@ -3,47 +3,36 @@ name: Release and publish
 
 on:  # yamllint disable-line rule:truthy
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
-  release:
+  release-please:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: googleapis/release-please-action@v4
+        id: release
         with:
-          fetch-depth: 0
-
-      - id: changelog
-        run: |
-          curr_tag=$(git describe --tags --abbrev=0)
-          prev_tag=$(git describe --tags --abbrev=0 $curr_tag^)
-          echo "Previous tag: $prev_tag"
-          echo "Current tag: $curr_tag"
-          log="$(git log --format='- %h %s' $prev_tag..$curr_tag)"
-          log="${log//'%'/'%25'}"
-          log="${log//$'\n'/'%0A'}"
-          log="${log//$'\r'/'%0D'}"
-          echo "::set-output name=body::$log"
-
-      - uses: actions/create-release@v1.1.4
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref }}
-          release_name: Release ${{ github.ref }}
-          body: |
-            ## Changes
-
-            ${{ steps.changelog.outputs.body }}
-          draft: false
-          prerelease: false
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
 
   publish:
-    needs: release
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
 
       - uses: actions/setup-python@v7.1.0
         with:
