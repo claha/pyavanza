@@ -13,6 +13,7 @@ ORDERBOOK_ID_XACT_BEAR = 12251
 ORDERBOOK_ID_XACT_BULL = 12252
 ORDERBOOK_ID_OMX_STOCKHOLM_30 = 19002
 ORDERBOOK_ID_USD_SEK = 19000
+ORDERBOOK_ID_FUND = 325406
 
 ORDERBOOK_IDS_STOCK = [
     ORDERBOOK_ID_AVANZA_BANK_HOLDING,
@@ -92,6 +93,57 @@ def test_get_stock(orderbook_id):
     check_stock_info(info, orderbook_id)
 
 
+def test_get_stock_details():
+    """Retrieve and check stock details."""
+    info = pyavanza.get_stock_details(ORDERBOOK_ID_AVANZA_BANK_HOLDING)
+    assert "company" in info
+    assert "keyIndicators" in info
+
+
+def test_get_stock_quote():
+    """Retrieve and check stock quote."""
+    info = pyavanza.get_stock_quote(ORDERBOOK_ID_AVANZA_BANK_HOLDING)
+    assert "last" in info
+
+
+def test_get_stock_historical_closing_prices():
+    """Retrieve and check stock historical closing prices."""
+    info = pyavanza.get_stock_historical_closing_prices(
+        ORDERBOOK_ID_AVANZA_BANK_HOLDING
+    )
+    assert "oneWeek" in info
+
+
+def test_get_stock_order_depth():
+    """Retrieve and check stock order depth."""
+    info = pyavanza.get_stock_order_depth(ORDERBOOK_ID_AVANZA_BANK_HOLDING)
+    assert "receivedTime" in info
+
+
+def test_get_stock_marketplace():
+    """Retrieve and check stock marketplace status."""
+    info = pyavanza.get_stock_marketplace(ORDERBOOK_ID_AVANZA_BANK_HOLDING)
+    assert "marketOpen" in info
+
+
+def test_get_etf_details():
+    """Retrieve and check etf details."""
+    info = pyavanza.get_etf_details(ORDERBOOK_ID_XACT_BEAR)
+    assert "description" in info
+
+
+def test_get_etf_marketplace():
+    """Retrieve and check etf marketplace status."""
+    info = pyavanza.get_etf_marketplace(ORDERBOOK_ID_XACT_BEAR)
+    assert "marketOpen" in info
+
+
+def test_get_fund_orderbook():
+    """Retrieve and check fund orderbook information."""
+    info = pyavanza.get_fund_orderbook(ORDERBOOK_ID_FUND)
+    assert "nav" in info
+
+
 @pytest.mark.parametrize("orderbook_id", ORDERBOOK_IDS_ETF)
 def test_get_etf(orderbook_id):
     """Retrieve and check etf info."""
@@ -138,6 +190,81 @@ async def test_get_stock_async(orderbook_id):
     async with aiohttp.ClientSession() as session:
         info = await pyavanza.get_stock_async(session, orderbook_id)
         check_stock_info(info, orderbook_id)
+
+
+@pytest.mark.asyncio
+async def test_get_stock_details_async():
+    """Retrieve and check stock details async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_stock_details_async(
+            session, ORDERBOOK_ID_AVANZA_BANK_HOLDING
+        )
+        assert "company" in info
+        assert "keyIndicators" in info
+
+
+@pytest.mark.asyncio
+async def test_get_stock_quote_async():
+    """Retrieve and check stock quote async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_stock_quote_async(
+            session, ORDERBOOK_ID_AVANZA_BANK_HOLDING
+        )
+        assert "last" in info
+
+
+@pytest.mark.asyncio
+async def test_get_stock_historical_closing_prices_async():
+    """Retrieve and check stock historical closing prices async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_stock_historical_closing_prices_async(
+            session, ORDERBOOK_ID_AVANZA_BANK_HOLDING
+        )
+        assert "oneWeek" in info
+
+
+@pytest.mark.asyncio
+async def test_get_stock_order_depth_async():
+    """Retrieve and check stock order depth async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_stock_order_depth_async(
+            session, ORDERBOOK_ID_AVANZA_BANK_HOLDING
+        )
+        assert "receivedTime" in info
+
+
+@pytest.mark.asyncio
+async def test_get_stock_marketplace_async():
+    """Retrieve and check stock marketplace status async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_stock_marketplace_async(
+            session, ORDERBOOK_ID_AVANZA_BANK_HOLDING
+        )
+        assert "marketOpen" in info
+
+
+@pytest.mark.asyncio
+async def test_get_etf_details_async():
+    """Retrieve and check etf details async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_etf_details_async(session, ORDERBOOK_ID_XACT_BEAR)
+        assert "description" in info
+
+
+@pytest.mark.asyncio
+async def test_get_etf_marketplace_async():
+    """Retrieve and check etf marketplace status async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_etf_marketplace_async(session, ORDERBOOK_ID_XACT_BEAR)
+        assert "marketOpen" in info
+
+
+@pytest.mark.asyncio
+async def test_get_fund_orderbook_async():
+    """Retrieve and check fund orderbook information async."""
+    async with aiohttp.ClientSession() as session:
+        info = await pyavanza.get_fund_orderbook_async(session, ORDERBOOK_ID_FUND)
+        assert "nav" in info
 
 
 @pytest.mark.asyncio
