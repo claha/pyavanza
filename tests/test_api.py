@@ -36,7 +36,7 @@ def check_stock_info(info, orderbook_id):
     """Check retrieved stock info."""
     assert isinstance(info, dict)
     assert int(info["orderbookId"]) == orderbook_id
-    assert info["type"] == pyavanza.InstrumentType.Stock
+    assert info["instrumentType"] == pyavanza.InstrumentType.Stock
 
 
 def check_etf_info(info, orderbook_id):
